@@ -281,3 +281,30 @@ def test_spread():
     assert np.all(out[a != 2] == 1)
     assert np.all(out.flat[src] == out)
     assert dst[-1, -1] == 0
+
+
+@pytest.mark.unit
+def test_spread_latlon_north_up():
+    # North-up geographic grid from 60N down to 50N (row 9 center is 50.5N)
+    transform = np.array([1.0, 0.0, 0.0, 0.0, -1.0, 60.0])
+    obs = np.zeros((10, 3), dtype=np.float32)
+    obs[9, 0] = 1.0
+    _, _, dst = gis.spread2d(obs, nodata=0, latlon=True, transform=transform)
+    expected_dx = gis.degree_metres_x(50.5) * 1.0
+    assert np.isclose(dst[9, 1], expected_dx, rtol=1e-5)
+
+    # North-up grid from 45N to 0N: at row 44 (0.5N), 1 deg N-S < 1 deg E-W
+    transform_eq = np.array([1.0, 0.0, 0.0, 0.0, -1.0, 45.0])
+    obs_eq = np.zeros((45, 3), dtype=np.float32)
+    obs_eq[44, 0] = 1.0
+    obs_eq[43, 1] = 2.0
+    out_eq, _, dst_eq = gis.spread2d(
+        obs_eq, nodata=0, latlon=True, transform=transform_eq
+    )
+    assert out_eq[44, 1] == 2.0
+    assert np.isclose(dst_eq[44, 1], gis.degree_metres_y(1.5), rtol=1e-5)
+
+    # South-up grid from 50N up to 60N (row 9 center is 59.5N)
+    transform_su = np.array([1.0, 0.0, 0.0, 0.0, 1.0, 50.0])
+    _, _, dst_su = gis.spread2d(obs, nodata=0, latlon=True, transform=transform_su)
+    assert np.isclose(dst_su[9, 1], gis.degree_metres_x(59.5), rtol=1e-5)
