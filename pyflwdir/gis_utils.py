@@ -70,9 +70,9 @@ def spread2d(
         Accumulated friction distance to the nearest observation.
     """
     nrow, ncol = obs.shape
-    xres, yres, north = transform[0], abs(transform[4]), transform[5]
+    xres, yres, north = abs(transform[0]), abs(transform[4]), transform[5]
     if latlon:
-        lats = north + (np.arange(nrow) + 0.5) * yres
+        lats = north + (np.arange(nrow) + 0.5) * transform[4]
         dys = degree_metres_y(lats) * yres
         dxs = degree_metres_x(lats) * xres
     else:
