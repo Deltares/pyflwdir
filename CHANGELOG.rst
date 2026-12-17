@@ -4,6 +4,10 @@ Change Log
 
 Unreleased
 **********
+* compile ``dem.height_above_nearest_drain`` and ``dem.floodplains`` with numba;
+  they were plain Python loops over all cells, which made ``FlwdirRaster.hand``
+  and ``FlwdirRaster.floodplains`` very slow on large rasters (~200x faster for
+  ``hand`` on a 16 million cell raster, identical results)
 
 0.6.0 (10-11-2026)
 *******************

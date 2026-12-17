@@ -323,6 +323,7 @@ def slope(
     return slope
 
 
+@njit(cache=True)
 def height_above_nearest_drain(
     idxs_ds: np.ndarray, seq: np.ndarray, drain: np.ndarray, elevtn: np.ndarray
 ) -> np.ndarray:
@@ -359,6 +360,7 @@ def height_above_nearest_drain(
     return hand
 
 
+@njit(cache=True)
 def floodplains(
     idxs_ds: np.ndarray,
     seq: np.ndarray,
