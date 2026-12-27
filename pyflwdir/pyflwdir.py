@@ -721,7 +721,7 @@ class FlwdirRaster(Flwdir):
         idxs_out : 1D array of int
             Linear indices of subbasin outlet cells.
         """
-        uparea = self._check_data(uparea, "uparea")
+        uparea = self._check_data(uparea, "uparea", unit="km2")
         if upa_min is not None:
             mask = uparea >= upa_min
         subbas, idxs_out = basins.subbasins_pfafstetter(

@@ -4,6 +4,8 @@ Change Log
 
 Unreleased
 **********
+* fix ``FlwdirRaster.subbasins_pfafstetter`` comparing ``upa_min`` [km2] with the
+  number of upstream cells if ``uparea`` is not provided
 
 0.6.0 (10-11-2026)
 *******************

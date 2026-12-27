@@ -311,6 +311,31 @@ def test_subbasins(flw_real):
     assert np.all(subbas[riv_mask] > 0)
 
 
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "cellsize, upa_min, codes",
+    [
+        (100.0, 2, [1]),  # tributary of 0.03 km2 is below upa_min
+        (5000.0, 10, [1, 2, 3]),  # tributary of 75 km2 is above upa_min
+    ],
+)
+def test_subbasins_pfafstetter_upa_min(cellsize, upa_min, codes):
+    # river of 10 cells with a tributary of 3 cells
+    d8 = np.full((4, 10), 247, dtype=np.uint8)
+    d8[3, :] = 1
+    d8[3, -1] = 0
+    d8[:3, 5] = 4
+    transform = Affine(cellsize, 0.0, 0.0, 0.0, -cellsize, 0.0)
+    flw = pyflwdir.from_array(d8, ftype="d8", transform=transform)
+    pfaf, idxs_out = flw.subbasins_pfafstetter(upa_min=upa_min)
+    assert np.array_equal(np.unique(pfaf[d8 != 247]), codes)
+    # upa_min is in km2, also if the upstream area is calculated on the fly
+    uparea = flw.upstream_area(unit="km2")
+    pfaf1, idxs_out1 = flw.subbasins_pfafstetter(upa_min=upa_min, uparea=uparea)
+    assert np.array_equal(pfaf, pfaf1)
+    assert np.array_equal(idxs_out, idxs_out1)
+
+
 @pytest.mark.integration
 def test_uparea(flw_real):
     # test with upstream grid cells
