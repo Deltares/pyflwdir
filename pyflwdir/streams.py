@@ -502,11 +502,10 @@ def _stream_distance_steps(
             steps[r, 4] = math.hypot(dy_u, dx_u)
     else:
         steps = np.empty((1, 5), dtype=np.float64)
-        # same (swapped) xres/yres use as gis_utils.distance to keep results identical
-        steps[0, 0] = abs(yres)
-        steps[0, 1] = abs(xres)
+        steps[0, 0] = abs(xres)
+        steps[0, 1] = abs(yres)
         steps[0, 2] = math.hypot(xres, yres)
-        steps[0, 3] = abs(xres)
+        steps[0, 3] = abs(yres)
         steps[0, 4] = math.hypot(xres, yres)
     return steps
 
