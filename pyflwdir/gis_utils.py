@@ -673,8 +673,8 @@ def distance(
         dy = 0.0 if dr == 0 else degree_metres_y(lat) * yres
         dx = 0.0 if dc == 0 else degree_metres_x(lat) * xres
     else:
-        dy = xres
-        dx = yres
+        dy = yres
+        dx = xres
     return math.hypot(dy * dr, dx * dc)  # length
 
 

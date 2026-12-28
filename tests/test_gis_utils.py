@@ -238,6 +238,11 @@ def test_distance():
     assert gis.distance(0, 4, 3, True) == gis.distance(4, 0, 3, True)
     assert gis.distance(0, 1, 3, False) == gis.distance(7, 8, 3, False)
     assert gis.distance(0, 1, 3, True) != gis.distance(7, 8, 3, True)
+    # projected cells 10 wide and 20 high
+    transform = np.array([10.0, 0.0, 0.0, 0.0, -20.0, 60.0])
+    assert gis.distance(0, 1, 3, False, transform) == 10  # horizontal
+    assert gis.distance(0, 3, 3, False, transform) == 20  # vertical
+    assert gis.distance(4, 0, 3, False, transform) == np.hypot(10, 20)  # diagonal
 
 
 @pytest.mark.unit

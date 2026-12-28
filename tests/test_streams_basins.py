@@ -372,6 +372,19 @@ def test_stream_distance_jumps():
     assert dist[10] > dist[9] + 1000  # four columns at 0.01 degree, not one
 
 
+@pytest.mark.unit
+def test_stream_distance_rectangular_cells():
+    # projected cells 10 wide and 20 high; the first row drains east to the
+    # pit at (0, 2), the last column drains north to it
+    ncol = 3
+    idxs_ds = np.array([1, 2, 2, 4, 5, 2, 7, 8, 5], dtype=np.int64)
+    seq = np.array([2, 1, 5, 0, 4, 8, 3, 7, 6], dtype=np.int64)
+    transform = np.array([10.0, 0, 0.0, 0, -20.0, 60.0])
+    dist = streams.stream_distance(idxs_ds, seq, ncol, transform=transform)
+    expected = [20, 10, 0, 40, 30, 20, 60, 50, 40]
+    assert np.array_equal(dist, expected)
+
+
 @pytest.mark.integration
 def test_smooth_rivlen(test_data_real, flwdir_real):
     idxs_ds, _, seq, _, mv = test_data_real
