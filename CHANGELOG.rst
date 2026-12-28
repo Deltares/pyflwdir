@@ -8,6 +8,7 @@ Unreleased
   ``gis_utils.distance`` and ``streams.stream_distance``, which used the cell
   height for horizontal and the cell width for vertical steps. This affects
   ``FlwdirRaster.stream_distance`` and ``FlwdirRaster.path`` with ``unit="m"``
+  (#150)
 
 0.6.0 (10-11-2026)
 *******************
