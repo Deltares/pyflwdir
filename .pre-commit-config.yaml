@@ -1,7 +1,7 @@
 ---
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v4.5.0
+    rev: v6.0.0
     hooks:
       - id: trailing-whitespace
       - id: end-of-file-fixer
@@ -12,20 +12,13 @@ repos:
       - id: mixed-line-ending
   # make sure notebooks are stripped of output before committing
   - repo: https://github.com/kynan/nbstripout
-    rev: 0.6.1
+    rev: 0.9.2
     hooks:
       - id: nbstripout
-  - repo: https://github.com/psf/black-pre-commit-mirror
-    rev: 23.12.0
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
     hooks:
-      - id: black-jupyter
-        description: Black, with Jupyter Notebook support
-  # - repo: https://github.com/astral-sh/ruff-pre-commit
-  #   rev: v0.1.2
-  #   hooks:
-  #     - id: ruff
-  #       args: [--fix, --exit-non-zero-on-fix]
-  #     - id: ruff-format
+      - id: ruff-format
   # - repo: https://github.com/python-jsonschema/check-jsonschema
   #   rev: 0.24.0
   #   hooks:

@@ -83,7 +83,7 @@ can create a merge request online or by pushing your branch to a feature-branch.
 Code Conventions
 ----------------
 
-We use `black <https://black.readthedocs.io/en/stable/>`__ for standardized code formatting.
+We use `ruff format <https://docs.astral.sh/ruff/formatter/>`__ for standardized code formatting.
 
 Tests are mandatory for new features. We use `pytest <https://pytest.org>`__. All tests
 should go in the tests directory.
